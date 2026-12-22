@@ -10,9 +10,9 @@ This is **Admin Kit** - a modern, batteries-included frontend solution for admin
 
 The project uses a **monorepo structure with pnpm workspaces**:
 
-- **`packages/curd`** - CRUD component library based on Ant Design Vue
+- **`packages/curd`** - CRUD component library based on Antdv Next
 - **`packages/request`** - Axios-based HTTP client with CRUD API helpers  
-- **`packages/layout-antdv`** - Admin layout components using Ant Design Vue
+- **`packages/layout-antdv`** - Admin layout components using Antdv Next
 - **`packages/shared-config`** - Shared Vite configuration and plugins
 - **`packages/create-uozi-admin`** - CLI scaffolding tool
 - **`packages/directives`** - Vue custom directives
@@ -22,7 +22,7 @@ The project uses a **monorepo structure with pnpm workspaces**:
 ### Key Technologies
 
 - **Vue 3** + **TypeScript** + **Vite**
-- **Ant Design Vue** for UI components
+- **Antdv Next** (`antdv-next`) for UI components
 - **pnpm** for package management and workspaces
 - **UnoCSS** for atomic CSS
 - **Vue I18n** for internationalization
@@ -38,9 +38,6 @@ pnpm dev
 
 # Build all packages (respects dependency order)
 pnpm build
-
-# Build with parallel processing where possible  
-pnpm build --parallel
 
 # Run linting across all packages
 pnpm lint
@@ -124,13 +121,13 @@ Uses **@antfu/eslint-config** with custom overrides:
 
 - **Framework**: Vitest with jsdom environment
 - **Setup**: Global test setup in `vitest.setup.ts`
-- **Coverage**: Tests currently exist in `packages/curd/src/__tests__/`
+- **Coverage**: Tests exist in `packages/curd/src/__tests__/` and `packages/layout-antdv/src/__tests__/`
 - **Run tests**: `pnpm test` (runs curd package tests)
 
 ## Internationalization
 
 - Uses **Vue I18n** with **vue3-gettext** for translation extraction
-- Translation files in JSON format
+- Translations are gettext `.po` files (for example `playground/src/language/zh_CN.po`); the `.json` and `.mo` files beside them are compiled output
 - Supports Chinese (zh-CN, zh-HK, zh-TW) and English (en-US)
 - Extract translations: `pnpm -F playground gettext:extract`
 
