@@ -57,7 +57,7 @@ jobs:
       - name: Create Release Pull Request or Publish to npm
         # https://github.com/changesets/action
         # github-token defaults to github.token (v2 ignores the GITHUB_TOKEN env var)
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           # this expects you to have a script called release which does a build for your packages and calls changeset publish
           publish-script: pnpm release
