@@ -2,20 +2,17 @@ import type { Ref } from 'vue'
 import type { ExportColumn, StdTableColumn } from '../types'
 import { cloneDeep, get, set } from 'lodash-es'
 import { computed, reactive, watch } from 'vue'
-import { utils, writeFile } from 'xlsx'
 
 export function useExport(config: {
   columns: StdTableColumn[]
   api?: (params: Record<string, any>) => Promise<any>
 }) {
-  const exportExcel = (selectedRowKey, selectedRows) => {
+  const exportExcel = async (selectedRowKey, selectedRows) => {
     if (config.api) {
-      config.api({ id: selectedRowKey })?.then((res) => {
-        excel(config.columns, res.data)
-      })
+      await config.api({ id: selectedRowKey })?.then(res => excel(config.columns, res.data))
     }
     else {
-      excel(config.columns, selectedRows)
+      await excel(config.columns, selectedRows)
     }
   }
 
@@ -63,7 +60,10 @@ export function useExport(config: {
   }
 }
 
-function excel(columns: StdTableColumn[], data: Record<string, any>[]) {
+async function excel(columns: StdTableColumn[], data: Record<string, any>[]) {
+  // xlsx 体积较大且只在导出时使用，按需加载以免进入应用的首屏代码
+  const { utils, writeFile } = await import('xlsx')
+
   columns.forEach((column) => {
     data.forEach((item) => {
       if (column.customRender) {
