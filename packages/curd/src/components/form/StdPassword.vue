@@ -3,6 +3,7 @@ import type { PasswordConfig } from '../../types'
 import { Button, Input, InputPassword, SpaceCompact } from 'antdv-next'
 import { ref } from 'vue'
 import { useLocale } from '../../composables'
+import { generatePassword } from '../../utils/password'
 
 const p = defineProps<{
   props?: Omit<PasswordConfig, 'placeholder'>
@@ -18,18 +19,7 @@ const { t } = useLocale()
 
 function handleGenerate() {
   visibility.value = true
-  modelValue.value = 'xxxx'
-
-  const chars = '0123456789abcdefghijklmnopqrstuvwxyz!@#$%^&*()ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-  const passwordLength = p.props?.maxlength || 12
-  let password = ''
-  for (let i = 0; i <= passwordLength; i++) {
-    const randomNumber = Math.floor(Math.random() * chars.length)
-
-    password += chars.substring(randomNumber, randomNumber + 1)
-  }
-
-  modelValue.value = password
+  modelValue.value = generatePassword(p.props?.maxlength)
 }
 </script>
 
@@ -40,7 +30,6 @@ function handleGenerate() {
         v-if="!visibility"
         v-model:value="modelValue"
         :class="{ compact: props?.generate }"
-        :maxlength="20"
         :disabled="disabled"
         :placeholder="placeholder?.toString()"
         v-bind="props"
@@ -49,7 +38,6 @@ function handleGenerate() {
         v-else
         v-model:value="modelValue"
         :class="{ compact: props?.generate }"
-        :maxlength="20"
         :disabled="disabled"
         :placeholder="placeholder?.toString()"
         v-bind="props"
