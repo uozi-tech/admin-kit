@@ -1,5 +1,11 @@
 # @uozi-admin/curd
 
+## 6.1.3
+
+### Patch Changes
+
+- [#648](https://github.com/uozi-tech/admin-kit/pull/648) [`6423160`](https://github.com/uozi-tech/admin-kit/commit/6423160733e4753104547834258833de2d21a632) Thanks [@0xJacky](https://github.com/0xJacky)! - 导出 Excel 所用的 `xlsx` 改为点击导出时才加载，不再进入应用的首屏代码（约 318 KB）；`useExport` 的 `exportExcel` 现在返回 Promise，文件写出后完成。
+
 ## 6.1.2
 
 ### Patch Changes
