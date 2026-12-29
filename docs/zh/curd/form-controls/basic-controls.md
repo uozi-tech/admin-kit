@@ -60,7 +60,8 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
-| generate | 生成密码 | boolean | false |
+| generate | 显示「生成」按钮，生成 20 位随机密码；maxlength 更小时以它为准 | boolean | false |
+| maxlength | 最大长度，超出的字符会被浏览器直接截断 | number | 不限制 |
 
 > 更多配置请参考 [InputProps](https://antdv.com/components/input#api)
 
