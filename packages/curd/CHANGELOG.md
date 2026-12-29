@@ -1,5 +1,11 @@
 # @uozi-admin/curd
 
+## 6.1.2
+
+### Patch Changes
+
+- [#646](https://github.com/uozi-tech/admin-kit/pull/646) [`ea92b76`](https://github.com/uozi-tech/admin-kit/commit/ea92b76a7fc2392f9108bc7636750e292bcd9071) Thanks [@0xJacky](https://github.com/0xJacky)! - 密码框不再默认限制为 20 位，避免更长的密码被静默截断，需要上限时请配置 `maxlength`；生成的密码改用密码学安全的随机数，长度为 20 位且不超过 `maxlength`（此前会多出 1 位）。
+
 ## 6.1.1
 
 ### Patch Changes
